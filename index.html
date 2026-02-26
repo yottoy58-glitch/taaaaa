@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Ultimate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  font-family:'Poppins',sans-serif;
+}
+
+h1{font-size:42px;margin-bottom:30px;}
+.highlight{color:#baff39;}
+
+.card{
+  width:420px;
+  background:white;
+  border-radius:20px;
+  padding:40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.question{
+  font-size:26px;
+  margin:25px 0;
+  color:black;
+}
+
+.btn{
+  padding:12px 26px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+  background:#ff4d88;
+  color:white;
+  margin:10px;
+}
+
+.no-btn{
+  position:absolute;
+}
+
+.pixel-window{
+  font-family:'Press Start 2P', cursive;
+  background:#ffc0cb;
+  padding:30px;
+  border:6px solid #ff6f91;
+  image-rendering: pixelated;
+  transform:scale(0);
+  transition:0.4s ease;
+  color:#333;
+}
+
+.pixel-window.open{
+  transform:scale(1);
+}
+
+.hidden{display:none;}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  color:#ff6f91;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1><span class="highlight">Love</span> You</h1>
+
+<!-- หน้า 1 -->
+<div class="card" id="page1">
+  <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif" width="200">
+  <div class="question">Do you love me?</div>
+  <button class="btn" id="yesBtn" onclick="goPage2()">Yes 💕</button>
+  <button class="btn no-btn" id="noBtn">No 😢</button>
+</div>
+
+<!-- หน้า 2 -->
+<div class="card hidden" id="page2">
+  <div class="pixel-window" id="letterBox">
+    <p>I LOVE💖</p>
+    <br>
+    <p>KANYA</p>
+    <p>🐽💕🐷</p>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const letterBox = document.getElementById("letterBox");
+const music = document.getElementById("bgMusic");
+
+let noScale = 1;
+let yesScale = 1;
+
+/* กด NO */
+noBtn.addEventListener("click",()=>{
+
+  // สุ่มตำแหน่งใหม่ทุกครั้ง
+  const x = Math.random()*300;
+  const y = Math.random()*200;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // ทำให้ NO เล็กลง
+  noScale -= 0.1;
+  if(noScale < 0.2) noScale = 0.2;
+  noBtn.style.transform = "scale("+noScale+")";
+
+  // ทำให้ YES ใหญ่ขึ้น
+  yesScale += 0.1;
+  yesBtn.style.transform = "scale("+yesScale+")";
+});
+
+/* กด YES */
+function goPage2(){
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+  setTimeout(()=>letterBox.classList.add("open"),100);
+  music.play();
+}
+
+/* หัวใจลอย */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random()*100 + "vw";
+  heart.innerText = "❤";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
